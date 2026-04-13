@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇大作战</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            font-family: 'Arial', sans-serif;
+        }
+        #gameContainer {
+            position: relative;
+        }
+        canvas {
+            border: 3px solid #0f3460;
+            border-radius: 10px;
+            background: #0a0a0a;
+        }
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            border-radius: 10px;
+        }
+        .hidden { display: none !important; }
+        h1 { font-size: 40px; color: #4CAF50; margin-bottom: 15px; }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            background: #4CAF50;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover { background: #45a049; }
+        .controls { margin-top: 15px; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="ui">
+            <div>分数: <span id="score">0</span></div>
+            <div>长度: <span id="length">1</span></div>
+        </div>
+        <div id="startScreen">
+            <h1>贪吃蛇大作战</h1>
+            <button onclick="game.start()">开始游戏</button>
+            <div class="controls">← ↑ → ↓ 或 WASD 控制方向</div>
+        </div>
+        <div id="gameOverScreen" class="hidden">
+            <h1>游戏结束</h1>
+            <p>最终分数: <span id="finalScore">0</span></p>
+            <button onclick="game.restart()">重新开始</button>
+        </div>
+    </div>
+    <script src="snake.js"></script>
+    <script src="food.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
