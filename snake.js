@@ -13,6 +13,20 @@ class Snake {
         if (this.direction.x === -dx && this.direction.y === -dy) {
             return;
         }
+        
+        if (this.segments.length > 1) {
+            const head = this.segments[0];
+            const gridSize = 16;
+            const nextHeadX = head.x + dx * gridSize;
+            const nextHeadY = head.y + dy * gridSize;
+            
+            for (let i = 1; i < this.segments.length; i++) {
+                if (nextHeadX === this.segments[i].x && nextHeadY === this.segments[i].y) {
+                    return;
+                }
+            }
+        }
+        
         this.nextDirection = { x: dx, y: dy };
     }
 
