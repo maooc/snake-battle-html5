@@ -71,16 +71,47 @@ class FoodManager {
         this.maxFoods = 20;
     }
 
-    init(width, height, gridSize) {
+    init(width, height, gridSize, playerSnake, bots) {
         this.foods = [];
         for (let i = 0; i < this.maxFoods; i++) {
-            this.spawnFood(width, height, gridSize);
+            this.spawnFood(width, height, gridSize, playerSnake, bots);
         }
     }
 
-    spawnFood(width, height, gridSize) {
-        const x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
-        const y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+    isValidPosition(x, y, playerSnake, bots) {
+        if (playerSnake) {
+            for (const segment of playerSnake.segments) {
+                if (segment.x === x && segment.y === y) {
+                    return false;
+                }
+            }
+        }
+        
+        if (bots) {
+            for (const bot of bots) {
+                if (bot.alive) {
+                    for (const segment of bot.segments) {
+                        if (segment.x === x && segment.y === y) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        
+        return true;
+    }
+
+    spawnFood(width, height, gridSize, playerSnake, bots) {
+        let x, y;
+        let attempts = 0;
+        const maxAttempts = 100;
+        
+        do {
+            x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
+            y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+            attempts++;
+        } while (!this.isValidPosition(x, y, playerSnake, bots) && attempts < maxAttempts);
         
         let type = 'normal';
         const rand = Math.random();

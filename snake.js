@@ -10,9 +10,24 @@ class Snake {
     }
 
     setDirection(dx, dy) {
+        if (this.nextDirection.x === -dx && this.nextDirection.y === -dy) {
+            return;
+        }
         if (this.direction.x === -dx && this.direction.y === -dy) {
             return;
         }
+        
+        const head = this.segments[0];
+        const gridSize = 16;
+        const nextHeadX = head.x + dx * gridSize;
+        const nextHeadY = head.y + dy * gridSize;
+        
+        for (let i = 1; i < this.segments.length; i++) {
+            if (nextHeadX === this.segments[i].x && nextHeadY === this.segments[i].y) {
+                return;
+            }
+        }
+        
         this.nextDirection = { x: dx, y: dy };
     }
 
@@ -30,13 +45,15 @@ class Snake {
         
         this.segments.unshift(head);
         
+        return head;
+    }
+
+    finishUpdate() {
         if (!this.growing) {
             this.segments.pop();
         } else {
             this.growing = false;
         }
-        
-        return head;
     }
 
     checkSelfCollision() {
@@ -158,7 +175,9 @@ class BotSnake {
         if (head.y < 0) head.y = height - gridSize;
         
         this.segments.unshift(head);
-        
+    }
+
+    finishUpdate() {
         if (!this.growing) {
             this.segments.pop();
         } else {
