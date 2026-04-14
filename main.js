@@ -72,7 +72,7 @@ class Game {
         }
         
         this.foodManager = new FoodManager();
-        this.foodManager.init(this.width, this.height, this.gridSize);
+        this.foodManager.init(this.width, this.height, this.gridSize, this.player, this.bots);
         
         this.running = true;
         this.frameCount = 0;
@@ -108,6 +108,8 @@ class Game {
             }
             
             this.foodManager.checkCollision(this.player);
+            
+            this.player.finishUpdate();
         }
         
         for (const bot of this.bots) {
@@ -127,15 +129,17 @@ class Game {
                     }
                 }
                 
-                if (bot.alive && this.frameCount % 8 === 0) {
+                if (bot.alive) {
                     this.foodManager.checkBotCollision(bot);
                 }
+                
+                bot.finishUpdate();
             }
         }
         
         if (this.foodManager.getFoods().length < this.foodManager.maxFoods) {
             if (Math.random() < 0.05) {
-                this.foodManager.spawnFood(this.width, this.height, this.gridSize);
+                this.foodManager.spawnFood(this.width, this.height, this.gridSize, this.player, this.bots);
             }
         }
         
