@@ -71,16 +71,45 @@ class FoodManager {
         this.maxFoods = 20;
     }
 
-    init(width, height, gridSize) {
+    init(width, height, gridSize, snakes) {
         this.foods = [];
         for (let i = 0; i < this.maxFoods; i++) {
-            this.spawnFood(width, height, gridSize);
+            this.spawnFood(width, height, gridSize, snakes);
         }
     }
 
-    spawnFood(width, height, gridSize) {
-        const x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
-        const y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+    spawnFood(width, height, gridSize, snakes) {
+        let x, y;
+        let attempts = 0;
+        const maxAttempts = 100;
+        
+        do {
+            x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
+            y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+            attempts++;
+            
+            // 检查是否与任何蛇的身体重叠
+            let onSnake = false;
+            if (snakes) {
+                for (const snake of snakes) {
+                    if (snake.checkCollisionAtPosition(x, y)) {
+                        onSnake = true;
+                        break;
+                    }
+                }
+            }
+            
+            // 检查是否与现有食物重叠
+            let onFood = false;
+            for (const food of this.foods) {
+                if (Math.abs(food.x - 7 - x) < gridSize && Math.abs(food.y - 7 - y) < gridSize) {
+                    onFood = true;
+                    break;
+                }
+            }
+            
+            if (!onSnake && !onFood) break;
+        } while (attempts < maxAttempts);
         
         let type = 'normal';
         const rand = Math.random();
