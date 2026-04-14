@@ -72,7 +72,8 @@ class Game {
         }
         
         this.foodManager = new FoodManager();
-        this.foodManager.init(this.width, this.height, this.gridSize);
+        const allSnakes = [this.player, ...this.bots];
+        this.foodManager.init(this.width, this.height, this.gridSize, allSnakes);
         
         this.running = true;
         this.frameCount = 0;
@@ -93,9 +94,9 @@ class Game {
         this.frameCount++;
         
         if (this.frameCount % 8 === 0) {
-            const head = this.player.update(this.width, this.height, this.gridSize);
+            const result = this.player.update(this.width, this.height, this.gridSize);
             
-            if (this.player.checkSelfCollision()) {
+            if (result.collision || this.player.checkSelfCollision()) {
                 this.gameOver();
                 return;
             }
@@ -135,7 +136,8 @@ class Game {
         
         if (this.foodManager.getFoods().length < this.foodManager.maxFoods) {
             if (Math.random() < 0.05) {
-                this.foodManager.spawnFood(this.width, this.height, this.gridSize);
+                const allSnakes = [this.player, ...this.bots];
+                this.foodManager.spawnFood(this.width, this.height, this.gridSize, allSnakes);
             }
         }
         

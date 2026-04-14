@@ -28,6 +28,17 @@ class Snake {
         if (head.y >= height) head.y = 0;
         if (head.y < 0) head.y = height - gridSize;
         
+        // 检查新头部位置是否会与自己的身体碰撞（排除尾部，因为尾部会移动）
+        const willGrow = this.growing;
+        const tailIndex = this.segments.length - 1;
+        for (let i = 0; i < this.segments.length; i++) {
+            // 如果蛇没有增长，跳过尾部检查（因为尾部会移走）
+            if (!willGrow && i === tailIndex) continue;
+            if (head.x === this.segments[i].x && head.y === this.segments[i].y) {
+                return { x: head.x, y: head.y, collision: true };
+            }
+        }
+        
         this.segments.unshift(head);
         
         if (!this.growing) {
@@ -43,6 +54,15 @@ class Snake {
         const head = this.segments[0];
         for (let i = 1; i < this.segments.length; i++) {
             if (head.x === this.segments[i].x && head.y === this.segments[i].y) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    checkCollisionAtPosition(x, y) {
+        for (let i = 0; i < this.segments.length; i++) {
+            if (x === this.segments[i].x && y === this.segments[i].y) {
                 return true;
             }
         }
