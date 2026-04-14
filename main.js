@@ -72,7 +72,7 @@ class Game {
         }
         
         this.foodManager = new FoodManager();
-        this.foodManager.init(this.width, this.height, this.gridSize);
+        this.foodManager.init(this.width, this.height, this.gridSize, this.getAllSnakes());
         
         this.running = true;
         this.frameCount = 0;
@@ -135,7 +135,7 @@ class Game {
         
         if (this.foodManager.getFoods().length < this.foodManager.maxFoods) {
             if (Math.random() < 0.05) {
-                this.foodManager.spawnFood(this.width, this.height, this.gridSize);
+                this.foodManager.spawnFood(this.width, this.height, this.gridSize, this.getAllSnakes());
             }
         }
         
@@ -184,6 +184,19 @@ class Game {
             document.getElementById('score').textContent = this.player.getScore();
             document.getElementById('length').textContent = this.player.getLength();
         }
+    }
+
+    getAllSnakes() {
+        const snakes = [];
+        if (this.player) {
+            snakes.push(this.player);
+        }
+        for (const bot of this.bots) {
+            if (bot.alive) {
+                snakes.push(bot);
+            }
+        }
+        return snakes;
     }
 
     gameOver() {

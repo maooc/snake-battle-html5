@@ -71,16 +71,23 @@ class FoodManager {
         this.maxFoods = 20;
     }
 
-    init(width, height, gridSize) {
+    init(width, height, gridSize, snakes = []) {
         this.foods = [];
         for (let i = 0; i < this.maxFoods; i++) {
-            this.spawnFood(width, height, gridSize);
+            this.spawnFood(width, height, gridSize, snakes);
         }
     }
 
-    spawnFood(width, height, gridSize) {
-        const x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
-        const y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+    spawnFood(width, height, gridSize, snakes = []) {
+        let x, y;
+        let attempts = 0;
+        const maxAttempts = 100;
+        
+        do {
+            x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
+            y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+            attempts++;
+        } while (this.isOnSnake(x, y, snakes) && attempts < maxAttempts);
         
         let type = 'normal';
         const rand = Math.random();
@@ -88,6 +95,19 @@ class FoodManager {
         else if (rand < 0.2) type = 'growth';
         
         this.foods.push(new Food(x + 7, y + 7, type));
+    }
+
+    isOnSnake(x, y, snakes) {
+        for (const snake of snakes) {
+            if (snake.segments) {
+                for (const segment of snake.segments) {
+                    if (segment.x === x && segment.y === y) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     update() {
